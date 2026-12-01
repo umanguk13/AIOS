@@ -1,0 +1,49 @@
+{
+  "name": "@aios/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm --workspace @aios/shared-types run build",
+    "dev": "cross-env DOTENV_CONFIG_PATH=../../.env tsx watch src/server.ts",
+    "prebuild": "npm --workspace @aios/shared-types run build",
+    "build": "tsc -p tsconfig.json",
+    "start": "cross-env DOTENV_CONFIG_PATH=../../.env node dist/services/api/src/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm --workspace @aios/shared-types run build",
+    "test": "cross-env DOTENV_CONFIG_PATH=../../.env DB_NAME=aios_unit_dev DB_TEST_NAME=aios_unit_test DB_USER=aios DB_PASSWORD=unit-test-only-placeholder RUN_DB_INTEGRATION=false tsx --test src/**/*.test.ts",
+    "pretest:unit": "npm --workspace @aios/shared-types run build",
+    "test:unit": "cross-env DOTENV_CONFIG_PATH=../../.env DB_NAME=aios_unit_dev DB_TEST_NAME=aios_unit_test DB_USER=aios DB_PASSWORD=unit-test-only-placeholder RUN_DB_INTEGRATION=false tsx --test src/**/*.test.ts",
+    "evaluate:task-understanding": "tsx src/services/orchestrator/evaluation/run.ts",
+    "pretest:integration": "npm --workspace @aios/shared-types run build",
+    "test:integration": "cross-env DOTENV_CONFIG_PATH=../../.env NODE_ENV=test RUN_DB_INTEGRATION=true tsx --test src/**/*.integration.test.ts",
+    "db:migrate": "cross-env NODE_ENV=development node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations",
+    "db:migrate:undo": "cross-env NODE_ENV=development node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate:undo --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations",
+    "db:migrate:undo:all": "cross-env NODE_ENV=development node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate:undo:all --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations",
+    "db:migrate:status": "cross-env NODE_ENV=development node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate:status --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations",
+    "db:reset": "cross-env NODE_ENV=development node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate:undo:all --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations && cross-env NODE_ENV=development node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations",
+    "db:test": "cross-env DOTENV_CONFIG_PATH=../../.env NODE_ENV=test node --loader ts-node/esm ../../node_modules/sequelize-cli/lib/sequelize db:migrate --config ./src/database/config/database.config.ts --migrations-path ./src/database/migrations"
+  },
+  "dependencies": {
+    "@aios/config": "*",
+    "@aios/shared-types": "*",
+    "@anthropic-ai/sdk": "^0.129.0",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.1",
+    "openai": "^7.25.0",
+    "pg": "^8.13.0",
+    "pg-hstore": "^2.0.4",
+    "redis": "^5.0.0",
+    "sequelize": "^6.6.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.11",
+    "cross-env": "^7.0.1",
+    "sequelize-cli": "^6.6.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

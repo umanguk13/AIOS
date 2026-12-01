@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: AIOS Assistant gateway
+  version: 1.0.0
+  description: |
+    Both operations require identity supplied by the server's AuthenticationService.
+    The only supplied public-facing adapter is opt-in and non-production; the default rejects.
+    No production bearer/session scheme is claimed here.
+servers:
+  - url: /api/v1
+security:
+  - DevelopmentIdentity: []
+paths:
+  /ai/assistant-options:
+    get:
+      operationId: getAssistantOptions
+      description: Returns allowed explicit reply routes. Does not probe adapters, test credentials or generate text.
+      responses:
+        '200':
+          description: Only configured, enabled, supported local choices; empty means automatic routing only.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, requestId]
+                properties:
+                  success: { const: true }
+                  requestId: { type: string }
+                  data:
+                    type: object
+                    required: [choices, progressStreaming, tokenStreaming, cancellation]
+                    properties:
+                      choices: { type: array, items: { $ref: '#/components/schemas/Choice' } }
+                      progressStreaming: { const: true }
+                      tokenStreaming: { const: false }
+                      cancellation: { const: disconnect }
+        '401': { $ref: '#/components/responses/Error' }
+  /ai/orchestrate:
+    post:
+      operationId: orchestrateAssistantMessage
+      description: |
+        Omitting choice preserves normal server routing. Explicit selection must match an item from
+        getAssistantOptions; it cannot enable an adapter or select a remote fallback. Selection affects
+        reply generation only, not clarification. The catalog exposes no explicit choices if separate
+        LLM task understanding is enabled or in production. Additional client routing, identity and role fields are rejected.
+        Cancel by closing the originating POST; not a guarantee of rollback or upstream billing reversal.
+        Reconcile against owned message history. No resumable stream, cancel-by-ID or partial assistant rows.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: Reuse with identical conversation, content, choice and clarification on retry. Defaults to request ID.
+          schema: { $ref: '#/components/schemas/SafeId' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [conversationId, content]
+              properties:
+                conversationId: { type: string, format: uuid }
+                content: { type: string, minLength: 1 }
+                clarificationId: { $ref: '#/components/schemas/SafeId' }
+                choice: { $ref: '#/components/schemas/Choice' }
+      responses:
+        '200':
+          description: |
+            Defaults to JSON. Request application/x-ndjson via Accept for zero or more real orchestration
+            stage events followed by one result or error event, one UTF-8 JSON object per LF. Stage reports
+            begin after ownership verification. Result is the same durable result as JSON, not a text delta.
+            Once headers have been sent, errors are terminal frames even on HTTP 200. EOF without a terminal
+            event does not establish success. Do not reconnect or resend automatically with a new key.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, requestId]
+                properties:
+                  success: { const: true }
+                  requestId: { type: string }
+                  data: { $ref: '#/components/schemas/Result' }
+            application/x-ndjson:
+              schema: { type: string }
+              x-line-schema:
+                oneOf:
+                  - type: object
+                    required: [type, requestId, stage]
+                    properties:
+                      type: { const: stage }
+                      requestId: { type: string }
+                      stage: { enum: [LOADING_CONTEXT, AWAITING_CLARIFICATION, RESOLVING_PROMPT, RESOLVING_MODEL, EXECUTING_LLM, FALLBACK_EXECUTION, VALIDATING_RESPONSE, PERSISTING] }
+                  - type: object
+                    required: [type, requestId, data]
+                    properties:
+                      type: { const: result }
+                      requestId: { type: string }
+                      data: { $ref: '#/components/schemas/Result' }
+                  - type: object
+                    required: [type, requestId, error]
+                    properties:
+                      type: { const: error }
+                      requestId: { type: string }
+                      error: { $ref: '#/components/schemas/Error' }
+        default: { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    DevelopmentIdentity:
+      type: apiKey
+      in: header
+      name: X-Development-User-ID
+      description: Opt-in development adapter only; never enabled in production.
+  schemas:
+    SafeId: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+    Choice:
+      type: object
+      additionalProperties: false
+      required: [provider, model]
+      properties:
+        provider: { const: test }
+        model: { const: test-model }
+    Result:
+      type: object
+      required: [conversation, userMessage, assistantMessage, execution, taskUnderstanding]
+      properties:
+        conversation: { type: object }
+        userMessage: { type: object }
+        assistantMessage: { type: object }
+        execution: { type: object }
+        taskUnderstanding: { type: object }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+  responses:
+    Error:
+      description: Normalized HTTP error before a stream starts.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [success, error, requestId]
+            properties:
+              success: { const: false }
+              error: { $ref: '#/components/schemas/Error' }
+              requestId: { type: string }

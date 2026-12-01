@@ -1,0 +1,25 @@
+{
+  "id": "assistant.default",
+  "name": "Default Assistant",
+  "description": "General-purpose assistant prompt.",
+  "category": "assistant",
+  "tags": ["general", "safe"],
+  "enabled": true,
+  "variables": [
+    { "name": "userName", "type": "string", "required": false, "defaultValue": "" }
+  ],
+  "activeVersion": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "active",
+      "variables": [
+        { "name": "userName", "type": "string", "required": false, "defaultValue": "" }
+      ],
+      "messages": [
+        { "role": "system", "content": "You are a helpful AI assistant.\n{{userName}}" }
+      ],
+      "metadata": { "domain": "assistant", "language": "en", "owner": "platform", "purpose": "general assistant" }
+    }
+  ]
+}

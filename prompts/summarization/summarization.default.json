@@ -1,0 +1,26 @@
+{
+  "id": "summarization.default",
+  "name": "Summarization",
+  "description": "Provider-neutral text summarization prompt.",
+  "category": "summarization",
+  "tags": ["summarization", "safe"],
+  "enabled": true,
+  "variables": [
+    { "name": "text", "type": "string", "required": true }
+  ],
+  "activeVersion": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "active",
+      "variables": [
+        { "name": "text", "type": "string", "required": true }
+      ],
+      "messages": [
+        { "role": "system", "content": "Summarize the provided text accurately and concisely." },
+        { "role": "user", "content": "{{text}}" }
+      ],
+      "metadata": { "domain": "summarization", "language": "en", "owner": "platform", "purpose": "summarization" }
+    }
+  ]
+}

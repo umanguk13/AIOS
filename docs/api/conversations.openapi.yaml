@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: Conversation API – title search and feedback
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /conversations:
+    get:
+      summary: List the authenticated owner's conversations
+      description: Keyset pagination ordered by updatedAt, createdAt and id descending. Keep filters unchanged on subsequent pages.
+      parameters:
+        - name: q
+          in: query
+          description: Optional literal case-insensitive title substring; cannot be blank or contain NUL. Wildcards are not interpreted.
+          schema: { type: string, minLength: 1, maxLength: 300 }
+        - { name: status, in: query, schema: { type: string, enum: [active, archived] } }
+        - { name: projectId, in: query, schema: { type: string, format: uuid } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Conversations matching all filters
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [items, nextCursor]
+                        properties:
+                          items: { type: array, items: { $ref: '#/components/schemas/ConversationDTO' } }
+                          nextCursor: { type: [string, 'null'] }
+        '400': { description: Invalid query or unavailable project }
+        '401': { description: Authentication required }
+        '404': { description: Invalid project identifier }
+  /conversations/{conversationId}/messages/{messageId}/feedback:
+    put:
+      summary: Set or clear feedback on an assistant message in an active owned conversation
+      parameters:
+        - { name: conversationId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [rating]
+              properties:
+                rating: { enum: [helpful, unhelpful, null] }
+      responses:
+        '200':
+          description: Updated message. Clearing the rating removes only the feedback metadata key.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/ConversationMessageDTO' }
+        '400': { description: Invalid feedback payload }
+        '401': { description: Authentication required }
+        '404': { description: Conversation unavailable or assistant message not found in the thread }
+        '409': { description: Owned conversation is archived }
+components:
+  schemas:
+    Envelope:
+      type: object
+      required: [success, requestId, data]
+      properties:
+        success: { const: true }
+        requestId: { type: string }
+    ConversationDTO:
+      type: object
+      required: [id, userId, projectId, title, status, metadata, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        userId: { type: string, format: uuid }
+        projectId: { type: [string, 'null'], format: uuid }
+        title: { type: [string, 'null'] }
+        status: { enum: [active, archived] }
+        metadata: { type: object }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ConversationMessageDTO:
+      type: object
+      required: [id, conversationId, role, content, metadata, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        conversationId: { type: string, format: uuid }
+        role: { const: assistant }
+        content: { type: string }
+        metadata:
+          type: object
+          additionalProperties: true
+          properties:
+            feedback: { enum: [helpful, unhelpful] }
+        createdAt: { type: string, format: date-time }

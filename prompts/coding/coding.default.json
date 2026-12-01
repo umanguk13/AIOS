@@ -1,0 +1,28 @@
+{
+  "id": "coding.default",
+  "name": "Coding Assistant",
+  "description": "Provider-neutral coding help prompt.",
+  "category": "coding",
+  "tags": ["coding", "safe"],
+  "enabled": true,
+  "variables": [
+    { "name": "language", "type": "string", "required": true },
+    { "name": "task", "type": "string", "required": true }
+  ],
+  "activeVersion": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "active",
+      "variables": [
+        { "name": "language", "type": "string", "required": true },
+        { "name": "task", "type": "string", "required": true }
+      ],
+      "messages": [
+        { "role": "system", "content": "Help with the coding task. Prefer clear, maintainable {{language}} code." },
+        { "role": "user", "content": "{{task}}" }
+      ],
+      "metadata": { "domain": "coding", "language": "en", "owner": "platform", "purpose": "coding assistance" }
+    }
+  ]
+}

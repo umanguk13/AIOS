@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+build/
+**/storage/knowledge/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.vscode/
+.DS_Store
+npm-debug.log*

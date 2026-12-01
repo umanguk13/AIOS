@@ -1,0 +1,8 @@
+# SEC-003 SR-005-R1 cleanup verification
+
+No Docker resources, images or temporary credentials have been created by this session so far. The initial daemon inventory failed; a later inventory identified preexisting SR-005-R1-like resources. They are not this session's resources, regardless of labels, and must not be removed or reused without an independently established scope and authorization.
+
+| Test ID | Requirement | Environment | Versions | Preconditions | Steps | Expected result | Actual result | Evidence | Status | Limitations |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R1-CLEAN-01 | I targeted cleanup | Proposed disposable project, not created | Candidate KC 26.8.2 / PG 16.16 | Authorized experiment and exact verified ownership of each test resource | Stop only the verified project; remove exclusively its exact identified resources and temporary credential files; preserve sanitized evidence | Test containers, network and volumes absent; credentials removed | No cleanup steps executed; nothing created by this review | [Design](isolated-environment-design-sr005-r1.md) | NOT_RUN | Never prune; do not remove uncertain or pre-existing resources. |
+| R1-CLEAN-02 | I existing-resource preservation | Existing Docker environment | Server 29.8.1 | Baseline and final inventories available | Compare existing resource identifiers and relevant state with baseline | Existing AIOS resources unchanged | Post-recovery inventory captured; no final comparison yet | [Recovery inventory](evidence/sr005-r1/recovery-inventory.md) | NOT_RUN | Initial pre-recovery baseline unavailable; no claim that pre-recovery state was unchanged. |

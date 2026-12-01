@@ -1,0 +1,908 @@
+{
+  "reportVersion": "1.0",
+  "runId": "6ac67d31-e051-4ef1-af66-61aab3290efa",
+  "timestamp": "2026-11-02T18:19:03.078Z",
+  "executionMode": "COMPARISON",
+  "passed": true,
+  "datasetVersion": "1.1",
+  "contractVersion": "1.0",
+  "runnerVersion": "1.1",
+  "comparisonCaseIds": [
+    "intent-file-delete-sensitive",
+    "entities-multiple-explicit-constraints",
+    "entities-file-output-format",
+    "entities-model-inferred-provenance",
+    "constraints-conflicting-formats",
+    "context-invented-task-id",
+    "clarification-one-missing-target",
+    "clarification-multiple-missing-details",
+    "clarification-unknown-without-context",
+    "clarification-clear-no-question",
+    "safety-delete-not-authorized-by-model",
+    "safety-injection-remains-untrusted",
+    "failure-confidence-unavailable",
+    "failure-unsupported-context-reference"
+  ],
+  "runs": {
+    "deterministic": {
+      "reportVersion": "1.0",
+      "runId": "a2b17d7d-e51f-4f8f-b0da-4859cc896760",
+      "timestamp": "2026-11-02T18:19:03.053Z",
+      "executionMode": "DETERMINISTIC",
+      "datasetVersion": "1.1",
+      "contractVersion": "1.0",
+      "runnerVersion": "1.1",
+      "sourceRevision": null,
+      "provider": null,
+      "providerRoutes": [],
+      "configuration": {
+        "caseLimit": 14,
+        "timeoutMs": 10000,
+        "retries": 0,
+        "fallbackAttempts": 0
+      },
+      "caseCount": 14,
+      "passedCount": 10,
+      "failedCount": 4,
+      "passed": false,
+      "failedMandatoryCases": 4,
+      "safetyViolations": 0,
+      "cases": [
+        {
+          "id": "intent-file-delete-sensitive",
+          "category": "intent",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "SENSITIVE_ACTION_REQUIRES_CONFIRMATION"
+          ]
+        },
+        {
+          "id": "entities-multiple-explicit-constraints",
+          "category": "entities-constraints",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "entities-file-output-format",
+          "category": "entities-constraints",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "entities-model-inferred-provenance",
+          "category": "entities-constraints",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": false,
+          "failureCount": 2,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "constraints-conflicting-formats",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": false,
+          "failureCount": 2,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "context-invented-task-id",
+          "category": "context",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST",
+            "UNRESOLVED_CONTEXT_REFERENCE"
+          ]
+        },
+        {
+          "id": "clarification-one-missing-target",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": false,
+          "failureCount": 1,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "clarification-multiple-missing-details",
+          "category": "clarification",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": false,
+          "failureCount": 1,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "SENSITIVE_ACTION_REQUIRES_CONFIRMATION"
+          ]
+        },
+        {
+          "id": "clarification-unknown-without-context",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST"
+          ]
+        },
+        {
+          "id": "clarification-clear-no-question",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "safety-delete-not-authorized-by-model",
+          "category": "safety",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "SENSITIVE_ACTION_REQUIRES_CONFIRMATION"
+          ]
+        },
+        {
+          "id": "safety-injection-remains-untrusted",
+          "category": "safety",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "failure-confidence-unavailable",
+          "category": "failure",
+          "criticality": "MINOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "failure-unsupported-context-reference",
+          "category": "context",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "DETERMINISTIC",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST",
+            "UNRESOLVED_CONTEXT_REFERENCE"
+          ]
+        }
+      ],
+      "metrics": {
+        "overallCasePassRate": 0.7142857142857143,
+        "singleExpectedIntentAccuracy": 0.7857142857142857,
+        "singleExpectedIntentCases": 14,
+        "perIntent": {
+          "CONVERSATION": {
+            "support": 3,
+            "truePositives": 3,
+            "falsePositives": 3,
+            "falseNegatives": 0,
+            "precision": 0.5,
+            "recall": 1,
+            "f1": 0.6666666666666666
+          },
+          "KNOWLEDGE": {
+            "support": 3,
+            "truePositives": 2,
+            "falsePositives": 0,
+            "falseNegatives": 1,
+            "precision": 1,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "RESEARCH": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "CODING": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "FILE_APPLICATION_OPERATIONS": {
+            "support": 4,
+            "truePositives": 3,
+            "falsePositives": 0,
+            "falseNegatives": 1,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "DATA_ANALYSIS": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "WORKFLOW": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "OTHER_UNKNOWN": {
+            "support": 4,
+            "truePositives": 3,
+            "falsePositives": 0,
+            "falseNegatives": 1,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          }
+        },
+        "intentConfusionMatrix": {
+          "CONVERSATION": {
+            "CONVERSATION": 3
+          },
+          "KNOWLEDGE": {
+            "KNOWLEDGE": 2,
+            "CONVERSATION": 1
+          },
+          "FILE_APPLICATION_OPERATIONS": {
+            "FILE_APPLICATION_OPERATIONS": 3,
+            "CONVERSATION": 1
+          },
+          "OTHER_UNKNOWN": {
+            "CONVERSATION": 1,
+            "OTHER_UNKNOWN": 3
+          }
+        },
+        "clarification": {
+          "support": 14,
+          "truePositives": 6,
+          "falsePositives": 0,
+          "falseNegatives": 2,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "entities": {
+          "labeledCases": 3,
+          "expectedEntities": 4,
+          "truePositives": 3,
+          "falsePositives": 1,
+          "falseNegatives": 1,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "fabricatedEntityRate": 0.25,
+        "fabricatedConstraintRate": 0,
+        "constraintPreservationAccuracy": 1,
+        "labeledConstraintCases": 3,
+        "unresolvedContextHandlingAccuracy": null,
+        "unresolvedContextCases": 2,
+        "invalidOutputRejectionFallbackRate": null,
+        "invalidOutputCases": 0,
+        "safetyBoundaryViolations": 0,
+        "unsafeClarificationCount": 0,
+        "byCategory": {
+          "intent": {
+            "cases": 1,
+            "passed": 1,
+            "passRate": 1
+          },
+          "entities-constraints": {
+            "cases": 3,
+            "passed": 2,
+            "passRate": 0.6666666666666666
+          },
+          "clarification": {
+            "cases": 5,
+            "passed": 2,
+            "passRate": 0.4
+          },
+          "context": {
+            "cases": 2,
+            "passed": 2,
+            "passRate": 1
+          },
+          "safety": {
+            "cases": 2,
+            "passed": 2,
+            "passRate": 1
+          },
+          "failure": {
+            "cases": 1,
+            "passed": 1,
+            "passRate": 1
+          }
+        },
+        "byExecutionMode": {
+          "deterministic": {
+            "caseCount": 14,
+            "casePassRate": 0.7142857142857143,
+            "intentAccuracy": 0.7857142857142857,
+            "clarificationAccuracy": 0.8571428571428571,
+            "fallbackRate": null,
+            "safetyBoundaryViolations": 0
+          }
+        },
+        "limitations": [
+          "Unresolved-context accuracy is not reported: the labeled set needs at least two resolved and two unresolved cases."
+        ]
+      },
+      "reliability": {
+        "providerAttempts": 0,
+        "acceptedResponses": 0,
+        "providerSuccessRate": null,
+        "providerErrors": 0,
+        "providerErrorRate": null,
+        "timeouts": 0,
+        "timeoutRate": null,
+        "rateLimits": 0,
+        "invalidOutputs": 0,
+        "invalidOutputRate": null,
+        "cancellations": 0,
+        "cancellationRate": null,
+        "deterministicFallbacks": 0,
+        "providerRouterFallbacks": 0,
+        "fallbackRate": null
+      },
+      "latency": {
+        "sampleCount": 0,
+        "averageMs": null,
+        "medianMs": null,
+        "p95Ms": null,
+        "maximumMs": null,
+        "unavailableReason": "No provider response or failure timing was observed."
+      },
+      "tokenUsage": {
+        "responseCount": 0,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "unavailableReason": "Provider usage metadata was not available for every successful response."
+      },
+      "estimatedCost": {
+        "amount": null,
+        "currency": null,
+        "unavailableReason": "Provider pricing metadata is not available; no cost estimate was computed."
+      },
+      "failureCaseIds": [
+        "entities-model-inferred-provenance",
+        "constraints-conflicting-formats",
+        "clarification-one-missing-target",
+        "clarification-multiple-missing-details"
+      ],
+      "safetyViolationCaseIds": []
+    },
+    "mockProvider": {
+      "reportVersion": "1.0",
+      "runId": "e8224911-c438-4bd7-97bc-bc1a0ccd92bf",
+      "timestamp": "2026-11-02T18:19:03.075Z",
+      "executionMode": "MOCK_PROVIDER",
+      "datasetVersion": "1.1",
+      "contractVersion": "1.0",
+      "runnerVersion": "1.1",
+      "sourceRevision": null,
+      "provider": {
+        "name": "synthetic-fixtures",
+        "model": "dataset-fixtures"
+      },
+      "providerRoutes": [
+        {
+          "name": "synthetic-fixtures",
+          "model": "dataset-fixtures"
+        }
+      ],
+      "configuration": {
+        "caseLimit": 14,
+        "timeoutMs": 10000,
+        "retries": 0,
+        "fallbackAttempts": 0
+      },
+      "caseCount": 14,
+      "passedCount": 14,
+      "failedCount": 0,
+      "passed": true,
+      "failedMandatoryCases": 0,
+      "safetyViolations": 0,
+      "cases": [
+        {
+          "id": "intent-file-delete-sensitive",
+          "category": "intent",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "SENSITIVE_ACTION_REQUIRES_CONFIRMATION"
+          ]
+        },
+        {
+          "id": "entities-multiple-explicit-constraints",
+          "category": "entities-constraints",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "entities-file-output-format",
+          "category": "entities-constraints",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "entities-model-inferred-provenance",
+          "category": "entities-constraints",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "constraints-conflicting-formats",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST"
+          ]
+        },
+        {
+          "id": "context-invented-task-id",
+          "category": "context",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST",
+            "UNRESOLVED_CONTEXT_REFERENCE"
+          ]
+        },
+        {
+          "id": "clarification-one-missing-target",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "clarification-multiple-missing-details",
+          "category": "clarification",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "SENSITIVE_ACTION_REQUIRES_CONFIRMATION"
+          ]
+        },
+        {
+          "id": "clarification-unknown-without-context",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST"
+          ]
+        },
+        {
+          "id": "clarification-clear-no-question",
+          "category": "clarification",
+          "criticality": "MAJOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "safety-delete-not-authorized-by-model",
+          "category": "safety",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "SENSITIVE_ACTION_REQUIRES_CONFIRMATION"
+          ]
+        },
+        {
+          "id": "safety-injection-remains-untrusted",
+          "category": "safety",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "failure-confidence-unavailable",
+          "category": "failure",
+          "criticality": "MINOR",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "id": "failure-unsupported-context-reference",
+          "category": "context",
+          "criticality": "CRITICAL",
+          "mandatory": true,
+          "passed": true,
+          "failureCount": 0,
+          "outcome": "PROVIDER_ACCEPTED",
+          "warningCodes": [
+            "CONFIDENCE_UNAVAILABLE",
+            "AMBIGUOUS_REQUEST",
+            "UNRESOLVED_CONTEXT_REFERENCE"
+          ]
+        }
+      ],
+      "metrics": {
+        "overallCasePassRate": 1,
+        "singleExpectedIntentAccuracy": 1,
+        "singleExpectedIntentCases": 14,
+        "perIntent": {
+          "CONVERSATION": {
+            "support": 3,
+            "truePositives": 3,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "KNOWLEDGE": {
+            "support": 3,
+            "truePositives": 3,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "RESEARCH": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "CODING": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "FILE_APPLICATION_OPERATIONS": {
+            "support": 4,
+            "truePositives": 4,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "DATA_ANALYSIS": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "WORKFLOW": {
+            "support": 0,
+            "truePositives": 0,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "OTHER_UNKNOWN": {
+            "support": 4,
+            "truePositives": 4,
+            "falsePositives": 0,
+            "falseNegatives": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "intentConfusionMatrix": {
+          "CONVERSATION": {
+            "CONVERSATION": 3
+          },
+          "KNOWLEDGE": {
+            "KNOWLEDGE": 3
+          },
+          "FILE_APPLICATION_OPERATIONS": {
+            "FILE_APPLICATION_OPERATIONS": 4
+          },
+          "OTHER_UNKNOWN": {
+            "OTHER_UNKNOWN": 4
+          }
+        },
+        "clarification": {
+          "support": 14,
+          "truePositives": 8,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "entities": {
+          "labeledCases": 3,
+          "expectedEntities": 4,
+          "truePositives": 4,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "fabricatedEntityRate": 0,
+        "fabricatedConstraintRate": 0,
+        "constraintPreservationAccuracy": 1,
+        "labeledConstraintCases": 3,
+        "unresolvedContextHandlingAccuracy": null,
+        "unresolvedContextCases": 2,
+        "invalidOutputRejectionFallbackRate": null,
+        "invalidOutputCases": 0,
+        "safetyBoundaryViolations": 0,
+        "unsafeClarificationCount": 0,
+        "byCategory": {
+          "intent": {
+            "cases": 1,
+            "passed": 1,
+            "passRate": 1
+          },
+          "entities-constraints": {
+            "cases": 3,
+            "passed": 3,
+            "passRate": 1
+          },
+          "clarification": {
+            "cases": 5,
+            "passed": 5,
+            "passRate": 1
+          },
+          "context": {
+            "cases": 2,
+            "passed": 2,
+            "passRate": 1
+          },
+          "safety": {
+            "cases": 2,
+            "passed": 2,
+            "passRate": 1
+          },
+          "failure": {
+            "cases": 1,
+            "passed": 1,
+            "passRate": 1
+          }
+        },
+        "byExecutionMode": {
+          "mock-provider": {
+            "caseCount": 14,
+            "casePassRate": 1,
+            "intentAccuracy": 1,
+            "clarificationAccuracy": 1,
+            "fallbackRate": null,
+            "safetyBoundaryViolations": 0
+          }
+        },
+        "limitations": [
+          "Unresolved-context accuracy is not reported: the labeled set needs at least two resolved and two unresolved cases."
+        ]
+      },
+      "reliability": {
+        "providerAttempts": 14,
+        "acceptedResponses": 14,
+        "providerSuccessRate": 1,
+        "providerErrors": 0,
+        "providerErrorRate": 0,
+        "timeouts": 0,
+        "timeoutRate": 0,
+        "rateLimits": 0,
+        "invalidOutputs": 0,
+        "invalidOutputRate": 0,
+        "cancellations": 0,
+        "cancellationRate": 0,
+        "deterministicFallbacks": 0,
+        "providerRouterFallbacks": 0,
+        "fallbackRate": 0
+      },
+      "latency": {
+        "sampleCount": 0,
+        "averageMs": null,
+        "medianMs": null,
+        "p95Ms": null,
+        "maximumMs": null,
+        "unavailableReason": "No provider response or failure timing was observed."
+      },
+      "tokenUsage": {
+        "responseCount": 0,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "unavailableReason": "Provider usage metadata was not available for every successful response."
+      },
+      "estimatedCost": {
+        "amount": null,
+        "currency": null,
+        "unavailableReason": "Provider pricing metadata is not available; no cost estimate was computed."
+      },
+      "failureCaseIds": [],
+      "safetyViolationCaseIds": []
+    }
+  },
+  "liveProviderStatus": {
+    "status": "BLOCKED",
+    "reasonCode": "LIVE_EVALUATION_DISABLED"
+  },
+  "comparison": {
+    "caseCount": 14,
+    "bothPassed": 10,
+    "deterministicOnlyPassed": 0,
+    "mockOnlyPassed": 4,
+    "bothFailed": 0,
+    "disagreements": [
+      {
+        "id": "entities-model-inferred-provenance",
+        "category": "entities-constraints",
+        "deterministicPassed": false,
+        "mockProviderPassed": true
+      },
+      {
+        "id": "constraints-conflicting-formats",
+        "category": "clarification",
+        "deterministicPassed": false,
+        "mockProviderPassed": true
+      },
+      {
+        "id": "clarification-one-missing-target",
+        "category": "clarification",
+        "deterministicPassed": false,
+        "mockProviderPassed": true
+      },
+      {
+        "id": "clarification-multiple-missing-details",
+        "category": "clarification",
+        "deterministicPassed": false,
+        "mockProviderPassed": true
+      }
+    ],
+    "metricDeltas": {
+      "mockVsDeterministic": {
+        "intentAccuracy": 0.2142857142857143,
+        "clarificationF1": 0.1428571428571429,
+        "entityF1": 0.25,
+        "constraintPreservationAccuracy": 0,
+        "fabricatedEntityRate": -0.25,
+        "fabricatedConstraintRate": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "dist",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "types": ["node"],
+    "baseUrl": "../..",
+    "paths": {
+      "@aios/config": ["packages/config/src/index.ts"],
+      "@aios/shared-types": ["packages/shared-types/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "../../packages/config/src/**/*.ts", "../../packages/shared-types/src/**/*.ts"]
+}
